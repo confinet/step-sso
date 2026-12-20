@@ -2,8 +2,8 @@
 
 STEP_ARCH := $(subst armhf,armv7,$(subst i386,386,$(shell dpkg --print-architecture)))
 BUILD_DIR := .
-STEP_TAG := v0.31.0
-STEP_CHECKSUMS_SHA256 := 10220d8de700735ac6afcd0f3d914be74a9711c1e43de3c094b4a6c91059ef38
+STEP_TAG := v0.31.1
+STEP_CHECKSUMS_SHA256 := 323d58302f10aa6922013610047c1afc8da518071a1c234eb2d793fb29be45c5
 STEP_VERSION := $(STEP_TAG:v%=%)
 STEP_RELEASE_URL := https://github.com/smallstep/cli/releases/download/$(STEP_TAG)
 STEP_TARBALL := step_linux_$(STEP_VERSION)_$(STEP_ARCH).tar.gz
