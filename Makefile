@@ -14,6 +14,7 @@ VPN_NAME := confinet-pfext01-step
 NETWORKMANAGER_PACKAGE := network-manager-openvpn-gnome
 NSS_PACKAGE := libnss3-tools
 RENEW_BEFORE := 2h
+OIDC_PROVIDER := https://login.microsoftonline.com/27127ba5-4915-486d-bf19-84c2ff90b172/v2.0
 
 CHECKMARK=\033[0;32m✔\033[0m
 QUESTIONMARK=\033[1;41m?\033[0m
@@ -83,6 +84,8 @@ $(DOT_STEP_DIR)/TLS_TOKEN: $(DOT_STEP_DIR)/config/defaults.json $(CONFIGS_PLAIN_
 	@$(STEP_BIN) oauth \
 		--oidc \
 		--bare \
+		--provider $(OIDC_PROVIDER) \
+		--listen localhost:0 \
 		--client-id $(shell cat $(BUILD_DIR)/$(CONFIGS_PLAIN_DIR)/client-id) \
 		--client-secret $(shell cat $(BUILD_DIR)/$(CONFIGS_PLAIN_DIR)/client-secret) \
 		--email $(shell cat $(BUILD_DIR)/$(DOT_STEP_DIR)/user_email) \
@@ -131,6 +134,11 @@ $(SSH_CERTS_DIR)/ssh_user_key-cert.pub: $(DOT_STEP_DIR)/user_email $(TLS_CERTS_D
 
 .PHONY: check-expiration
 check-expiration: $(STEP_BIN)
+	@if grep -qi '@confinet\.it' $(BUILD_DIR)/$(DOT_STEP_DIR)/user_email 2> /dev/null; then \
+		ssh-add -d $(BUILD_DIR)/$(SSH_CERTS_DIR)/ssh_user_key > /dev/null 2>&1 || true; \
+		rm -f $(BUILD_DIR)/$(DOT_STEP_DIR)/user_email $(BUILD_DIR)/$(TLS_CERTS_DIR)/* $(BUILD_DIR)/$(DOT_STEP_DIR)/TLS_TOKEN; \
+		echo "$(CHECKMARK) Company e-mails are now @galileonetwork.it: old identity and certificates removed"; \
+	fi;
 	@$(STEP_BIN) certificate needs-renewal --expires-in $(RENEW_BEFORE) $(BUILD_DIR)/$(TLS_CERTS_DIR)/user.crt > /dev/null 2>&1; \
 	if [ $$? -ne 1 ]; then \
 		ssh-add -d $(BUILD_DIR)/$(SSH_CERTS_DIR)/ssh_user_key > /dev/null 2>&1 || true; \

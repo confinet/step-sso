@@ -1,6 +1,6 @@
 # Confinet STEP SSO
 
-This repo allows `@confinet.it` users to acquire X.509 and SSH certificates
+This repo allows `@galileonetwork.it` users to acquire X.509 and SSH certificates
 for daily work, and configure system to use them.
 
 ## Requirements
