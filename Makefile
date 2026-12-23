@@ -89,7 +89,6 @@ $(DOT_STEP_DIR)/TLS_TOKEN: $(DOT_STEP_DIR)/config/defaults.json $(CONFIGS_PLAIN_
 		--client-id $(shell cat $(BUILD_DIR)/$(CONFIGS_PLAIN_DIR)/client-id) \
 		--client-secret $(shell cat $(BUILD_DIR)/$(CONFIGS_PLAIN_DIR)/client-secret) \
 		--email $(shell cat $(BUILD_DIR)/$(DOT_STEP_DIR)/user_email) \
-		--prompt=select_account \
 		> $(BUILD_DIR)/$@
 
 $(TLS_CERTS_DIR)/user.crt: $(DOT_STEP_DIR)/user_email $(DOT_STEP_DIR)/TLS_TOKEN
